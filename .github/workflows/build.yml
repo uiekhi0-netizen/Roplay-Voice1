@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-            - run: |
+      - run: |
           ls -la
           for f in *.zip; do unzip -o "$f"; done
       - uses: actions/setup-java@v4
