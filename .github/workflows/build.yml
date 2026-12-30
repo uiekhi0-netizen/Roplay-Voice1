@@ -1,13 +1,14 @@
 name: Build APK
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['mods/**']
+  workflow_dispatch:
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          ls -la
-          for f in *.zip; do unzip -o "$f"; done
+      - run: for f in RoPlayStore*.zip; do unzip -o "$f"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,5 +19,5 @@ jobs:
       - run: gradle -p android assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: RoPlayVoice-apk
+          name: RoPlayStore-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
